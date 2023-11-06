@@ -1,0 +1,19 @@
+{
+  "name": "serverless-order-processing",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Portfolio demo: event-driven order flow with TypeScript, local AWS mocks, and Angular + Tailwind UI.",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w backend",
+    "dev:ui": "npm run start -w frontend",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "lint": "npm run lint -w backend"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
