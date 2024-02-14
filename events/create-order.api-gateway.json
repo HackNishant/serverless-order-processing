@@ -1,0 +1,14 @@
+{
+  "resource": "/orders",
+  "path": "/orders",
+  "httpMethod": "POST",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": "{\"customerEmail\":\"alex@example.com\",\"items\":[{\"sku\":\"SKU-1\",\"name\":\"Widget\",\"quantity\":2,\"unitPriceCents\":1500}],\"currency\":\"USD\"}",
+  "isBase64Encoded": false,
+  "requestContext": {
+    "requestId": "local-req-create-order-001",
+    "stage": "local"
+  }
+}

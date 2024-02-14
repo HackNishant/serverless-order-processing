@@ -1,0 +1,36 @@
+flowchart LR
+  subgraph Client["Angular + Tailwind (MEAN UI)"]
+    UI[Browser SPA]
+  end
+
+  subgraph Edge["API Gateway (local: Express)"]
+    GW["HTTP routes\nPOST /orders\nGET /orders"]
+  end
+
+  subgraph Compute["Lambda handlers (TypeScript)"]
+    LO[create-order]
+    LP[process-payment]
+    LN[send-notification]
+  end
+
+  subgraph Data["DynamoDB (in-memory mock)"]
+    DB[(Orders table)]
+  end
+
+  subgraph Messaging["SNS + SQS (local mock)"]
+    SNS["Topics:\norder-created,\norder-paid"]
+    Q1[[payment-queue]]
+    Q2[[notification-queue]]
+  end
+
+  UI -->|REST JSON| GW
+  GW --> LO
+  LO --> DB
+  LO -->|publish OrderCreated| SNS
+  SNS -->|subscription| Q1
+  Q1 -->|invoke worker| LP
+  LP --> DB
+  LP -->|publish OrderPaid| SNS
+  SNS -->|subscription| Q2
+  Q2 -->|invoke worker| LN
+  LN -->|email stub / log| OUT[(Customer notification)]

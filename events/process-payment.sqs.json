@@ -1,0 +1,18 @@
+{
+  "Records": [
+    {
+      "messageId": "local-msg-payment-001",
+      "receiptHandle": "local-receipt",
+      "body": "{\"orderId\":\"550e8400-e29b-41d4-a716-446655440000\",\"customerEmail\":\"alex@example.com\",\"totalCents\":3000,\"currency\":\"USD\"}",
+      "attributes": {
+        "ApproximateReceiveCount": "1",
+        "SentTimestamp": "1713206400000"
+      },
+      "messageAttributes": {},
+      "md5OfBody": "local",
+      "eventSource": "aws:sqs",
+      "eventSourceARN": "arn:aws:sqs:us-east-1:000000000000:payment-queue",
+      "awsRegion": "us-east-1"
+    }
+  ]
+}
